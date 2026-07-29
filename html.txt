@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky's | Pastelería Artesanal</title>
+  <!-- Tipografía Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* ==========================================
+       VARIABLES Y ESTILOS GLOBALES
+    ========================================== */
+    :root {
+      --pink-primary: #f4c2c2;
+      --pink-soft: #fde8e8;
+      --pink-dark: #d88a8a;
+      --cream-bg: #fffbf7;
+      --cream-card: #ffffff;
+      --text-dark: #4a3b32;
+      --text-muted: #8c7a6b;
+      --white: #ffffff;
+      --gold-accent: #d4af37;
+      --shadow-soft: 0 10px 30px rgba(216, 138, 138, 0.12);
+      --shadow-hover: 0 15px 35px rgba(216, 138, 138, 0.22);
+      --radius-lg: 20px;
+      --radius-sm: 10px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    h1, h2, h3, .brand-logo {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Nav */
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+      padding: 15px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Layout Principal */
+    .hero-title {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+
+    .hero-title h1 {
+      font-size: 2.8rem;
+      color: var(--text-dark);
+    }
+
+    .hero-title p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    @media(min-width: 992px) {
+      .product-grid {
+        grid-template-columns: 1fr 1.2fr;
+      }
+    }
+
+    /* Tarjetas y Galería */
+    .card {
+      background: var(--cream-card);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(244, 194, 194, 0.3);
+    }
+
+    .product-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .main-image-container {
+      width: 100%;
+      height: 380px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .main-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .thumb-btn {
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      background: none;
+      height: 80px;
+      transition: var(--transition);
+    }
+
+    .thumb-btn.active {
+      border-color: var(--pink-dark);
+      transform: scale(0.95);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Formularios de Opción */
+    .option-group {
+      margin-bottom: 25px;
+    }
+
+    .option-group label.group-title {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+      font-size: 1rem;
+    }
+
+    .custom-radios, .custom-checkboxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .radio-card, .check-card {
+      position: relative;
+    }
+
+    .radio-card input, .check-card input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .radio-card label, .check-card label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: var(--pink-soft);
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      text-align: center;
+      height: 100%;
+    }
+
+    .radio-card input:checked + label, .check-card input:checked + label {
+      border-color: var(--pink-dark);
+      background: var(--white);
+      color: var(--pink-dark);
+      box-shadow: 0 5px 15px rgba(216, 138, 138, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Tabla de Descuentos Mayoreo */
+    .wholesale-info {
+      margin: 20px 0;
+      background: #fff8f8;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--pink-dark);
+    }
+
+    .wholesale-info h4 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .wholesale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .wholesale-table th, .wholesale-table td {
+      padding: 6px 10px;
+      text-align: left;
+      border-bottom: 1px solid #f2e2e2;
+    }
+
+    .wholesale-table th {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Envío y Mapa Simulados */
+    .shipping-section {
+      background: var(--pink-soft);
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 25px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #e2d2d2;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition);
+      background: var(--white);
+    }
+
+    .form-control:focus {
+      border-color: var(--pink-dark);
+      box-shadow: 0 0 0 3px rgba(216, 138, 138, 0.2);
+    }
+
+    .map-box {
+      width: 100%;
+      height: 140px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      background: #e5e3df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #d4c4c4;
+    }
+
+    .map-overlay {
+      text-align: center;
+      background: rgba(255,255,255,0.85);
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    /* Resumen de Precios */
+    .summary-card {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      border: 1px dashed var(--pink-dark);
+      margin-top: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .summary-row.discount {
+      color: #2e7d32;
+      font-weight: 500;
+    }
+
+    .summary-row.total {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      border-top: 2px solid var(--pink-soft);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    /* Botones */
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--pink-dark);
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(216, 138, 138, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      background: #c27676;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(216, 138, 138, 0.4);
+    }
+
+    /* Modales */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(74, 59, 50, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: var(--white);
+      width: 100%;
+      max-width: 550px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      transform: translateY(20px);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    /* Formulario de Pago */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .form-group-full {
+      grid-column: span 2;
+    }
+
+    /* Ticket Estilo Recibo */
+    .ticket {
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #eee;
+      border-radius: var(--radius-sm);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .ticket-header {
+      text-align: center;
+      border-bottom: 2px dashed #bbb;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ticket-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--text-dark);
+    }
+
+    .ticket-divider {
+      border-top: 1px dashed #bbb;
+      margin: 10px 0;
+    }
+
+    /* Botón Flotante de WhatsApp */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background-color: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-decoration: none;
+      z-index: 99;
+      transition: var(--transition);
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <i class="fa-solid fa-cake-candles"></i> Lucky's
+      </a>
+      <span style="color: var(--text-muted); font-size: 0.9rem; font-style: italic;">
+        Pastelería Fina & Personalizada
+      </span>
+    </div>
+  </header>
+
+  <!-- Principal -->
+  <main class="container">
+    <div class="hero-title">
+      <h1>Crea tu Cuento Dulce</h1>
+      <p>Personaliza tu pastel Lucky's y nosotros nos encargamos del resto</p>
+    </div>
+
+    <div class="product-grid">
+      
+      <!-- Columna Izquierda: Galería e Información -->
+      <div>
+        <div class="card product-gallery">
+          <div class="main-image-container">
+            <img id="main-cake-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Pastel Lucky's" />
+          </div>
+          <div class="gallery-thumbs">
+            <button class="thumb-btn active" onclick="changeImage(this, 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80')">
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=80" alt="Clásico" />
+            </button>
+            <button class="thumb-btn" onclick="changeImage(this, 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=800&q=80')">
+              <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=200&q=80" alt="Floral" />
+            </button>
+            <button class="thumb-btn" onclick="changeImage(this, 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=800&q=80')">
+              <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=200&q=80" alt="Minimalista" />
+            </button>
+            <button class="thumb-btn" onclick="changeImage(this, 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80')">
+              <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=200&q=80" alt="Cumpleaños" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabla de Ahorro Mayoreo -->
+        <div class="wholesale-info">
+          <h4><i class="fa-solid fa-tags"></i> Precios Especiales por Mayoreo</h4>
+          <table class="wholesale-table">
+            <thead>
+              <tr>
+                <th>Cantidad</th>
+                <th>Descuento</th>
+                <th>Ahorro Estimado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 a 4 piezas</td>
+                <td>0%</td>
+                <td>$0.00</td>
+              </tr>
+              <tr>
+                <td>5 a 9 piezas</td>
+                <td>10%</td>
+                <td>10% de descuento directo</td>
+              </tr>
+              <tr>
+                <td>10+ piezas</td>
+                <td>20%</td>
+                <td>¡Máximo ahorro de 20%!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Cotizador Configurable -->
+      <div class="card">
+        <h2 style="margin-bottom: 20px; font-size: 1.8rem;">Pastel Personalizado Lucky's</h2>
+
+        <!-- 1. Tamaño -->
+        <div class="option-group">
+          <label class="group-title">1. Elige el Tamaño</label>
+          <div class="custom-radios">
+            <div class="radio-card">
+              <input type="radio" name="size" id="size-1" value="180" checked onchange="updateCalculations()" />
+              <label for="size-1">
+                <span>Individual</span>
+                <small>$180</small>
+              </label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="size" id="size-2" value="350" onchange="updateCalculations()" />
+              <label for="size-2">
+                <span>Mediano</span>
+                <small>$350</small>
+              </label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="size" id="size-3" value="550" onchange="updateCalculations()" />
+              <label for="size-3">
+                <span>Grande</span>
+                <small>$550</small>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Sabor -->
+        <div class="option-group">
+          <label class="group-title">2. Elige el Sabor</label>
+          <div class="custom-radios">
+            <div class="radio-card">
+              <input type="radio" name="flavor" id="f-1" value="Vainilla" checked />
+              <label for="f-1">Vainilla</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="flavor" id="f-2" value="Chocolate" />
+              <label for="f-2">Chocolate</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="flavor" id="f-3" value="Red Velvet" />
+              <label for="f-3">Red Velvet</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="flavor" id="f-4" value="Fresas con crema" />
+              <label for="f-4">Fresas / Crema</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Decoración -->
+        <div class="option-group">
+          <label class="group-title">3. Estilo de Decoración</label>
+          <div class="custom-radios">
+            <div class="radio-card">
+              <input type="radio" name="deco" id="d-1" value="Clásica" checked />
+              <label for="d-1">Clásica</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="deco" id="d-2" value="Floral" />
+              <label for="d-2">Floral</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="deco" id="d-3" value="Minimalista" />
+              <label for="d-3">Minimalista</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="deco" id="d-4" value="Cumpleaños" />
+              <label for="d-4">Cumpleaños</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Complementos Extra -->
+        <div class="option-group">
+          <label class="group-title">4. Agrega Complementos (Opcional)</label>
+          <div class="custom-checkboxes">
+            <div class="check-card">
+              <input type="checkbox" id="ext-1" value="30" data-name="Velas" onchange="updateCalculations()" />
+              <label for="ext-1">
+                <span>Velas</span>
+                <small>+$30</small>
+              </label>
+            </div>
+            <div class="check-card">
+              <input type="checkbox" id="ext-2" value="80" data-name="Globo decorativo" onchange="updateCalculations()" />
+              <label for="ext-2">
+                <span>Globo</span>
+                <small>+$80</small>
+              </label>
+            </div>
+            <div class="check-card">
+              <input type="checkbox" id="ext-3" value="40" data-name="Tarjeta personalizada" onchange="updateCalculations()" />
+              <label for="ext-3">
+                <span>Tarjeta</span>
+                <small>+$40</small>
+              </label>
+            </div>
+            <div class="check-card">
+              <input type="checkbox" id="ext-4" value="60" data-name="Caja premium" onchange="updateCalculations()" />
+              <label for="ext-4">
+                <span>Caja Premium</span>
+                <small>+$60</small>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Cantidad -->
+        <div class="option-group">
+          <label class="group-title" for="qty-input">5. Cantidad</label>
+          <input type="number" id="qty-input" class="form-control" value="1" min="1" max="100" style="width: 120px;" onchange="updateCalculations()" onkeyup="updateCalculations()" />
+        </div>
+
+        <!-- 6. Cálculo de Envío y Mapa Externo Integrado -->
+        <div class="shipping-section">
+          <label class="group-title"><i class="fa-solid fa-truck"></i> Cálculo de Envío por Distancia</label>
+          <div style="display: flex; gap: 10px; align-items: center; margin-top: 8px;">
+            <input type="number" id="distance-input" class="form-control" value="3" min="0" placeholder="Distancia en km" onchange="updateCalculations()" onkeyup="updateCalculations()" />
+            <span style="font-size: 0.9rem; font-weight: 500;">Km</span>
+          </div>
+          
+          <!-- Simulación Google Maps Integration -->
+          <div class="map-box">
+            <div class="map-overlay">
+              <i class="fa-solid fa-location-dot" style="color: #e74c3c;"></i> 
+              <span id="map-text">Sucursal Lucky's a <strong id="dist-display">3</strong> km</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen Financiero Dinámico -->
+        <div class="summary-card">
+          <div class="summary-row">
+            <span>Subtotal Base (con extras):</span>
+            <span id="lbl-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row discount" id="row-discount" style="display: none;">
+            <span>Descuento Mayoreo (<span id="lbl-disc-rate">0%</span>):</span>
+            <span id="lbl-discount">-$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Envío:</span>
+            <span id="lbl-shipping">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>IVA (16% incl.):</span>
+            <span id="lbl-tax">$0.00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span id="lbl-total">$0.00</span>
+          </div>
+        </div>
+
+        <button class="btn" onclick="openCheckoutModal()">
+          <i class="fa-solid fa-bag-shopping"></i> Comprar ahora
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Formulario de Pago -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeCheckoutModal()">&times;</button>
+      <h3 style="margin-bottom: 5px;">Finalizar Pedido</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">Ingresa tus datos para generar tu ticket oficial de Lucky's.</p>
+
+      <form id="checkout-form" onsubmit="processPayment(event)">
+        <div class="form-grid">
+          <div class="form-group-full">
+            <label style="font-size: 0.85rem; font-weight: 500;">Nombre Completo</label>
+            <input type="text" class="form-control" required placeholder="Ej. Ana Reyes" />
+          </div>
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 500;">Teléfono</label>
+            <input type="tel" class="form-control" required placeholder="8110000000" />
+          </div>
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 500;">Correo Electrónico</label>
+            <input type="email" class="form-control" required placeholder="ana@ejemplo.com" />
+          </div>
+          <div class="form-group-full">
+            <label style="font-size: 0.85rem; font-weight: 500;">Dirección de Entrega</label>
+            <input type="text" class="form-control" required placeholder="Calle, Número, Colonia, Ciudad" />
+          </div>
+          
+          <div class="form-group-full" style="margin-top: 10px; font-weight: 600; font-size: 0.9rem;">
+            <i class="fa-solid fa-credit-card"></i> Datos Bancarios Ficticios
+          </div>
+          <div class="form-group-full">
+            <input type="text" class="form-control" required placeholder="Número de Tarjeta (16 dígitos)" maxlength="16" pattern="\d{16}" />
+          </div>
+          <div>
+            <input type="text" class="form-control" required placeholder="MM/AA" maxlength="5" />
+          </div>
+          <div>
+            <input type="password" class="form-control" required placeholder="CVV" maxlength="3" pattern="\d{3}" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn" style="margin-top: 20px;">
+          Confirmar y Pagar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Ticket de Compra -->
+  <div class="modal-overlay" id="ticket-modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeTicketModal()">&times;</button>
+      
+      <div class="ticket" id="ticket-body">
+        <!-- Renderizado dinámico vía JavaScript -->
+      </div>
+
+      <button class="btn" onclick="closeTicketModal()" style="margin-top: 20px;">
+        Aceptar
+      </button>
+    </div>
+  </div>
+
+  <!-- Botón Externo: WhatsApp -->
+  <a href="https://wa.me/528100000000?text=Hola%20Lucky's,%20tengo%20una%20consulta%20sobre%20mi%20pedido%20de%20pastel" 
+     target="_blank" 
+     class="whatsapp-btn" 
+     title="Consulta por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Cambiar la imagen principal
+    function changeImage(button, imageSrc) {
+      document.getElementById('main-cake-img').src = imageSrc;
+      document.querySelectorAll('.thumb-btn').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+    }
+
+    // Objeto global de estado de la orden
+    let currentOrder = {};
+
+    function updateCalculations() {
+      // 1. Obtener precio de tamaño
+      const sizeRadio = document.querySelector('input[name="size"]:checked');
+      const basePrice = parseFloat(sizeRadio.value);
+      const sizeName = sizeRadio.nextElementSibling.querySelector('span').innerText;
+
+      // 2. Sumar complementos
+      let extrasCost = 0;
+      let selectedExtras = [];
+      document.querySelectorAll('.custom-checkboxes input:checked').forEach(chk => {
+        extrasCost += parseFloat(chk.value);
+        selectedExtras.push(chk.getAttribute('data-name'));
+      });
+
+      // 3. Cantidad
+      const qtyInput = document.getElementById('qty-input');
+      let qty = parseInt(qtyInput.value);
+      if (isNaN(qty) || qty < 1) qty = 1;
+
+      // 4. Subtotal Unitario y General
+      const unitPrice = basePrice + extrasCost;
+      const rawSubtotal = unitPrice * qty;
+
+      // 5. Cálculo de Descuento por Mayoreo
+      let discountRate = 0;
+      if (qty >= 10) {
+        discountRate = 0.20;
+      } else if (qty >= 5) {
+        discountRate = 0.10;
+      }
+      const discountAmount = rawSubtotal * discountRate;
+      const subtotalWithDiscount = rawSubtotal - discountAmount;
+
+      // 6. Cálculo de Envío por Distancia
+      const distanceInput = document.getElementById('distance-input');
+      let dist = parseFloat(distanceInput.value);
+      if (isNaN(dist) || dist < 0) dist = 0;
+
+      // Actualizar mapa simulado
+      document.getElementById('dist-display').innerText = dist;
+
+      let shippingCost = 0;
+      if (dist <= 5) {
+        shippingCost = 50;
+      } else if (dist <= 10) {
+        shippingCost = 80;
+      } else {
+        shippingCost = 120;
+      }
+
+      // 7. Cálculo de Total e IVA Incluido (16%)
+      const total = subtotalWithDiscount + shippingCost;
+      // El IVA incluido en el total se calcula: Total - (Total / 1.16)
+      const taxAmount = total - (total / 1.16);
+
+      // Actualizar la interfaz de usuario (UI)
+      document.getElementById('lbl-subtotal').innerText = `$${rawSubtotal.toFixed(2)}`;
+      
+      const rowDisc = document.getElementById('row-discount');
+      if (discountRate > 0) {
+        rowDisc.style.display = 'flex';
+        document.getElementById('lbl-disc-rate').innerText = `${discountRate * 100}%`;
+        document.getElementById('lbl-discount').innerText = `-$${discountAmount.toFixed(2)}`;
+      } else {
+        rowDisc.style.display = 'none';
+      }
+
+      document.getElementById('lbl-shipping').innerText = `$${shippingCost.toFixed(2)}`;
+      document.getElementById('lbl-tax').innerText = `$${taxAmount.toFixed(2)}`;
+      document.getElementById('lbl-total').innerText = `$${total.toFixed(2)}`;
+
+      // Guardar en variable global para el ticket
+      const flavor = document.querySelector('input[name="flavor"]:checked').value;
+      const deco = document.querySelector('input[name="deco"]:checked').value;
+
+      currentOrder = {
+        sizeName,
+        flavor,
+        deco,
+        selectedExtras,
+        qty,
+        rawSubtotal,
+        discountRate,
+        discountAmount,
+        shippingCost,
+        taxAmount,
+        total
+      };
+    }
+
+    // Modales Control
+    function openCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('active');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.remove('active');
+    }
+
+    function closeTicketModal() {
+      document.getElementById('ticket-modal').classList.remove('active');
+    }
+
+    // Procesar Pago y Generar Ticket
+    function processPayment(event) {
+      event.preventDefault();
+      closeCheckoutModal();
+
+      const orderNumber = "LCK-" + Math.floor(100000 + Math.random() * 900000);
+      const currentDate = new Date().toLocaleDateString('es-MX', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const extrasFormatted = currentOrder.selectedExtras.length > 0 
+        ? currentOrder.selectedExtras.join(', ') 
+        : 'Ninguno';
+
+      const ticketHTML = `
+        <div class="ticket-header">
+          <div class="ticket-title">Lucky's Pastelería</div>
+          <div>Ticket de Compra</div>
+        </div>
+        <div><strong>Pedido:</strong> ${orderNumber}</div>
+        <div><strong>Fecha:</strong> ${currentDate}</div>
+        <div class="ticket-divider"></div>
+        <div><strong>Producto:</strong> Pastel Personalizado</div>
+        <div><strong>Tamaño:</strong> ${currentOrder.sizeName}</div>
+        <div><strong>Sabor:</strong> ${currentOrder.flavor}</div>
+        <div><strong>Decoración:</strong> ${currentOrder.deco}</div>
+        <div><strong>Extras:</strong> ${extrasFormatted}</div>
+        <div><strong>Cantidad:</strong> ${currentOrder.qty}</div>
+        <div class="ticket-divider"></div>
+        <div style="display:flex; justify-content:space-between;">
+          <span>Subtotal:</span><span>$${currentOrder.rawSubtotal.toFixed(2)}</span>
+        </div>
+        ${currentOrder.discountAmount > 0 ? `
+        <div style="display:flex; justify-content:space-between; color:#2e7d32;">
+          <span>Descuento (${currentOrder.discountRate * 100}%):</span><span>-$${currentOrder.discountAmount.toFixed(2)}</span>
+        </div>` : ''}
+        <div style="display:flex; justify-content:space-between;">
+          <span>Envío:</span><span>$${currentOrder.shippingCost.toFixed(2)}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span>IVA (16% Incluido):</span><span>$${currentOrder.taxAmount.toFixed(2)}</span>
+        </div>
+        <div class="ticket-divider"></div>
+        <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem;">
+          <span>TOTAL PAID:</span><span>$${currentOrder.total.toFixed(2)}</span>
+        </div>
+        <div class="ticket-divider"></div>
+        <div style="text-align:center; margin-top:10px; font-size:0.8rem; color:#666;">
+          ¡Gracias por elegir a Lucky's!<br>
+          Conserva este ticket para cualquier aclaración.
+        </div>
+      `;
+
+      document.getElementById('ticket-body').innerHTML = ticketHTML;
+      document.getElementById('ticket-modal').classList.add('active');
+    }
+
+    // Inicialización
+    window.onload = function() {
+      updateCalculations();
+    };
+  </script>
+</body>
+</html>
